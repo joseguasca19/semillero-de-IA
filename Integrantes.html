@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body data-pagina="integrantes">
 
 <nav class="nav container">
   <a class="brand" href="index.html">◉ <span>SIMA</span></a>
@@ -22,11 +22,11 @@
   <a class="back-link" href="index.html#proyectos">← Volver</a>
   <div class="project-intro">
     <h1>Integrantes</h1>
-    <p>En esta sección se presentan nuestros profesores acargo del semillero y los estudiantes activos en el semillero de investigación(SIMA) </p>
+    <p data-edit="intro">En esta sección se presentan nuestros profesores acargo del semillero y los estudiantes activos en el semillero de investigación(SIMA) </p>
   </div>
 </div>
 
-<main class="container project-list">
+<main class="container project-list" data-edit-list="profesores">
   <h2 class="list-title">Profesores A Cargo Del Semillero:</h2>
 
   <section class="info-section" id="nombre-1">
@@ -90,7 +90,7 @@
   </section>
 </main>  
 
-<main class="container project-list">
+<main class="container project-list" data-edit-list="estudiantes">
   <h2 class="list-title">Estudiantes Activos En El Semillero:</h2>
 
   <section class="info-section" id="nombre-1">
@@ -165,6 +165,12 @@
     </div>
   </div>
 </footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="editor.js"></script>
 
 </body>
 </html>

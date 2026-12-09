@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body data-pagina="proyectos">
 
 <nav class="nav container">
   <a class="brand" href="index.html">◉ <span>SIMA</span></a>
@@ -22,11 +22,11 @@
   <a class="back-link" href="index.html#proyectos">← Volver</a>
   <div class="project-intro">
     <h1>Proyectos</h1>
-    <p>En esta sección se presentan los proyectos de investigación que se están llevando a cabo en el Semillero de Investigación con Inteligencia Artificial Aplicada (SIMA). Cada proyecto tiene como objetivo explorar y desarrollar soluciones innovadoras utilizando técnicas de inteligencia artificial para abordar problemas relevantes en diversas áreas.</p>
+    <p data-edit="intro">En esta sección se presentan los proyectos de investigación que se están llevando a cabo en el Semillero de Investigación con Inteligencia Artificial Aplicada (SIMA). Cada proyecto tiene como objetivo explorar y desarrollar soluciones innovadoras utilizando técnicas de inteligencia artificial para abordar problemas relevantes en diversas áreas.</p>
   </div>
 </div>
 
-<main class="container project-list">
+<main class="container project-list" data-edit-list="proyectos">
   <h2 class="list-title">Nuestros proyectos:</h2>
 
   <section class="info-section" id="proyecto-1">
@@ -107,6 +107,12 @@
     </div>
   </div>
 </footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="editor.js"></script>
 
 </body>
 </html>

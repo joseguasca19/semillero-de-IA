@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body data-pagina="plan-de-trabajo">
 
 <nav class="nav container">
   <a class="brand" href="index.html">◉ <span>SIMA</span></a>
@@ -23,7 +23,7 @@
   <h1>Plan de trabajo</h1>
 </div>
 
-<div class="container project-page-body"></div>
+<div class="container project-page-body"><div class="editable-body" data-edit="cuerpo"></div></div>
 
 <footer>
   <div class="container footer-content">
@@ -36,6 +36,12 @@
     </div>
   </div>
 </footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="editor.js"></script>
 
 </body>
 </html>
