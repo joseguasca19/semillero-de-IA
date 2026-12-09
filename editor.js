@@ -13,8 +13,8 @@
   var cfg = window.SIMA_CONFIG || {};
   var configurado =
     cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
-    !/TU-PROYECTO|PEGA-AQUI/.test(cfg.SUPABASE_URL + cfg.SUPABASE_ANON_KEY);
-
+    !/TU-PROYECTO|/.test(cfg.SUPABASE_URL + cfg.SUPABASE_ANON_KEY);
+https://wpeuusnxbyhfifjixayw.supabase.co
   if (!configurado || !window.supabase) return; // sin configurar: la página funciona como siempre
 
   var pagina = document.body.getAttribute("data-pagina") || "index";
