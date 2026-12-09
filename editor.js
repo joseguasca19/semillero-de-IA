@@ -27,6 +27,9 @@
   var sucios = new Set();
   var plantillas = {};
   var barra = null;
+  var rol = "";
+  // Páginas que puede editar un usuario con rol "editor" (debe coincidir con supabase-setup.sql)
+  var PAGINAS_EDITOR = ["integrantes", "proyectos", "productos"];
 
   var PERMITIDO = {
     ALLOWED_TAGS: ["section", "div", "h2", "h3", "p", "br", "b", "strong", "i", "em", "u", "a", "ul", "ol", "li", "span"],
@@ -186,6 +189,53 @@
     crearBarra();
   }
 
+  /* ---------- Permisos según rol ---------- */
+
+  // Consulta el rol del usuario (tabla "roles") y decide si se activa la edición en esta página.
+  async function entrar(email) {
+    correo = email || "";
+    var acceso = document.querySelector(".nav-login");
+    if (acceso) acceso.hidden = true;
+
+    var r = await sb.from("roles").select("rol").eq("email", correo.toLowerCase()).maybeSingle();
+    if (r.error) { avisar("No se pudo comprobar tu rol: " + r.error.message); return; }
+    rol = r.data ? r.data.rol : "";
+
+    if (!rol) {
+      avisar("Tu cuenta aún no tiene permisos de edición. Pide a un administrador que te asigne un rol.");
+    } else if (rol === "editor" && PAGINAS_EDITOR.indexOf(pagina) < 0) {
+      avisar("Con tu cuenta solo puedes editar Integrantes, Proyectos y Productos.", true);
+    } else {
+      activarEdicion(correo);
+    }
+  }
+
+  // Barra informativa (sin edición): mensaje, accesos a las páginas permitidas y cerrar sesión
+  function avisar(texto, conEnlaces) {
+    var b = document.createElement("div");
+    b.className = "edit-bar edit-ui";
+    b.setAttribute("role", "region");
+    var info = document.createElement("span");
+    info.className = "edit-bar-info";
+    info.textContent = correo;
+    var msg = document.createElement("span");
+    msg.className = "edit-bar-status";
+    msg.setAttribute("data-tipo", "pendiente");
+    msg.textContent = texto;
+    b.appendChild(info);
+    b.appendChild(msg);
+    if (conEnlaces) {
+      [["Integrantes", "Integrantes.html"], ["Proyectos", "Proyectos.html"], ["Productos", "Productos.html"]].forEach(function (x) {
+        b.appendChild(boton(x[0], "", "", function () { window.location.href = x[1]; }));
+      });
+    }
+    b.appendChild(boton("Cerrar sesión", "", "", async function () {
+      await sb.auth.signOut();
+      window.location.reload();
+    }));
+    document.body.appendChild(b);
+  }
+
   /* ---------- Barra inferior ---------- */
 
   function crearBarra() {
@@ -196,7 +246,7 @@
 
     var info = document.createElement("span");
     info.className = "edit-bar-info";
-    info.textContent = "✎ Modo edición · " + correo;
+    info.textContent = "✎ Modo edición · " + correo + (rol === "admin" ? " (administrador)" : "");
 
     var estado = document.createElement("span");
     estado.className = "edit-bar-status";
@@ -368,7 +418,7 @@
         return;
       }
       cerrar();
-      activarEdicion(r.data.user && r.data.user.email);
+      entrar(r.data.user && r.data.user.email);
     });
   }
 
@@ -379,7 +429,7 @@
     crearBotonAcceso();
     await cargarContenido();
     var s = await sb.auth.getSession();
-    if (s.data && s.data.session) activarEdicion(s.data.session.user.email);
+    if (s.data && s.data.session) entrar(s.data.session.user.email);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
