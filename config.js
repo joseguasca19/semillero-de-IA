@@ -4,6 +4,6 @@
  * la dan las reglas (RLS) de supabase-setup.sql, no el secreto de esta clave.
  * NUNCA pegues aquí la clave "service_role" / "secret". */
 window.SIMA_CONFIG = {
-  SUPABASE_URL: "https://TU-PROYECTO.supabase.co",
-  SUPABASE_ANON_KEY: "PEGA-AQUI-TU-CLAVE-ANON-PUBLICA"
+  SUPABASE_URL: "https://wpeuusnxbyhfifjixayw.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_SMT-gpcNxkoD6ddDT7iQdg_GJKDj4uj"
 };
