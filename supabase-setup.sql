@@ -11,6 +11,12 @@ create table if not exists public.contenido (
 
 alter table public.contenido enable row level security;
 
+-- Permisos de la API (necesarios si en el proyecto NO se activó
+-- "Conceder acceso API a nuevas tablas automáticamente")
+grant usage on schema public to anon, authenticated;
+grant select on public.contenido to anon, authenticated;
+grant insert, update, delete on public.contenido to authenticated;
+
 -- Cualquier visitante puede LEER el contenido
 create policy "lectura publica"
   on public.contenido for select

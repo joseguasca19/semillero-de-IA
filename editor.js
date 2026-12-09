@@ -18,7 +18,10 @@
   if (!configurado || !window.supabase) return; // sin configurar: la página funciona como siempre
 
   var pagina = document.body.getAttribute("data-pagina") || "index";
-  var sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  // Se queda solo con https://xxxx.supabase.co (quita /rest/v1, barras finales, espacios…)
+  var urlBase = cfg.SUPABASE_URL.trim();
+  try { urlBase = new URL(urlBase).origin; } catch (e) {}
+  var sb = window.supabase.createClient(urlBase, cfg.SUPABASE_ANON_KEY.trim());
   var editando = false;
   var correo = "";
   var sucios = new Set();
@@ -301,7 +304,10 @@
   // Las tarjetas del inicio abren una ventana al hacer clic o al pulsar Enter/Espacio:
   // en modo edición eso se desactiva para poder escribir en ellas.
   document.addEventListener("click", function (e) {
-    if (editando && e.target.closest && e.target.closest("[data-card]")) e.stopPropagation();
+    if (!editando || !e.target.closest) return;
+    if (e.target.closest("[data-card]")) e.stopPropagation();
+    // Los títulos del inicio son enlaces a su página: en edición no deben navegar
+    if (e.target.closest("a.section-link")) e.preventDefault();
   }, true);
   document.addEventListener("keydown", function (e) {
     if (editando && e.target.isContentEditable) e.stopPropagation();

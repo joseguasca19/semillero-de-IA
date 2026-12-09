@@ -1096,3 +1096,7 @@ body.edit-mode { padding-bottom: 84px; }
 @media (max-width: 900px) {
   .nav-login { order: 2; }
 }
+
+/* En edición, la tarjeta completa deja de ser un enlace para poder escribir en ella */
+body.edit-mode .section-link::after { display: none; }
+body.edit-mode .section-link { cursor: text; }
