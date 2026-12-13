@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Semillero de investigación con inteligencia artificial aplicada</title>
+  <title>SIMA | Semillero de Investigación con Inteligencia Artificial Aplicada</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,10 +209,10 @@ En esta sección compartimos nuestros resultados con la comunidad académica.
     <form class="contact-form" id="formulario">
       <h3>Escríbenos</h3>
 
-      <input type="text" placeholder="Nombre completo" required>
-      <input type="email" placeholder="Correo electrónico" required>
-      <input type="text" placeholder="Asunto" required>
-      <textarea placeholder="Mensaje" rows="5" required></textarea>
+      <input type="text" name="nombre" placeholder="Nombre completo" required>
+      <input type="email" name="correo" placeholder="Correo electrónico" required>
+      <input type="text" name="asunto" placeholder="Asunto" required>
+      <textarea name="mensaje" placeholder="Mensaje" rows="5" required></textarea>
 
       <button type="submit">Enviar</button>
     </form>
@@ -244,10 +245,48 @@ En esta sección compartimos nuestros resultados con la comunidad académica.
 </div>
 
 <script>
-  document.getElementById("formulario").addEventListener("submit", function(event) {
+  document.getElementById("formulario").addEventListener("submit", async function(event) {
     event.preventDefault();
-    alert("¡Gracias! Tu mensaje ha sido enviado correctamente.");
-    this.reset();
+    const form = event.currentTarget;
+    const button = form.querySelector("button[type='submit']");
+    const datos = new FormData(form);
+    const nombre = String(datos.get("nombre") || "").trim();
+    const correo = String(datos.get("correo") || "").trim();
+    const asunto = String(datos.get("asunto") || "").trim();
+    const mensaje = String(datos.get("mensaje") || "").trim();
+
+    if (!nombre || !correo || !asunto || !mensaje) {
+      alert("Completa todos los campos antes de enviar.");
+      return;
+    }
+
+    const cfg = window.SIMA_CONFIG || {};
+    if (!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+      alert("El formulario no está disponible en este momento.");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Enviando...";
+    try {
+      const url = new URL(cfg.SUPABASE_URL).origin;
+      const sb = window.supabase.createClient(url, cfg.SUPABASE_ANON_KEY);
+      const { error } = await sb.from("mensajes").insert({
+        nombre,
+        correo,
+        asunto,
+        mensaje
+      });
+      if (error) throw error;
+      alert("¡Gracias! Tu mensaje ha sido enviado correctamente.");
+      form.reset();
+    } catch (error) {
+      console.error("SIMA: no se pudo enviar el mensaje", error);
+      alert("No se pudo enviar tu mensaje. Inténtalo nuevamente.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Enviar";
+    }
   });
 
   const cardDetails = {
