@@ -111,11 +111,11 @@ a {
 }
 
 .nav {
-  height: 92px;
+  min-height: 92px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
+  gap: 16px;
   position: relative;
   z-index: 2;
   border-bottom: 1px solid var(--line);
@@ -137,9 +137,12 @@ a {
 
 .nav-links {
   display: flex;
-  gap: 24px;
-  font: 500 .74rem var(--font-mono);
-  letter-spacing: .14em;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, .9vw, 14px);
+  flex: 1;
+  font: 500 .66rem var(--font-mono);
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -775,26 +778,47 @@ footer {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
-  /* Antes el menú desaparecía en pantallas pequeñas: ahora se desplaza horizontalmente */
   .nav {
-    height: auto;
     flex-wrap: wrap;
-    gap: 12px;
-    padding: 16px 0 10px;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 14px 0 10px;
   }
 
   .nav-links {
     order: 3;
+    flex: 0 0 100%;
     width: 100%;
-    gap: 22px;
-    overflow-x: auto;
-    white-space: nowrap;
-    padding-bottom: 8px;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 4px 0 2px;
+    font-size: .68rem;
+    letter-spacing: .08em;
   }
 
-  .nav-links::-webkit-scrollbar {
+  .nav-links a {
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 8px;
+    text-align: center;
+    white-space: normal;
+    background: rgba(11, 18, 38, .48);
+    border: 1px solid rgba(120, 200, 255, .1);
+    border-radius: 8px;
+  }
+
+  .nav-links a::after {
     display: none;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    color: var(--cyan);
+    border-color: var(--line-strong);
+    background: rgba(34, 211, 238, .08);
   }
 
   .destination-grid {
@@ -841,9 +865,42 @@ footer {
   }
 }
 
+@media (min-width: 901px) and (max-width: 1160px) {
+  .nav {
+    flex-wrap: wrap;
+    padding: 14px 0 10px;
+  }
+
+  .nav-links {
+    order: 3;
+    flex: 0 0 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 4px 0 2px;
+  }
+}
+
 @media (max-width: 560px) {
+  .container {
+    width: min(100% - 32px, 1180px);
+  }
+
   .brand {
     font-size: .85rem;
+  }
+
+  .nav {
+    padding-top: 12px;
+  }
+
+  .nav-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: .64rem;
+  }
+
+  .nav-links a {
+    min-height: 40px;
   }
 
   .hero-content {
@@ -884,6 +941,28 @@ footer {
   .footer-content {
     flex-direction: column;
     text-align: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .edit-bar {
+    bottom: max(8px, env(safe-area-inset-bottom));
+    width: calc(100% - 16px);
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .edit-bar-info,
+  .edit-bar-status {
+    flex: 1 0 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .edit-bar button {
+    flex: 1 1 auto;
   }
 }
 
@@ -1094,7 +1173,10 @@ body.edit-mode { padding-bottom: 84px; }
 .edit-bar-status[data-tipo="error"] { color: #ff8a8a; }
 
 @media (max-width: 900px) {
-  .nav-login { order: 2; }
+  .nav-login {
+    order: 2;
+    margin-left: auto;
+  }
 }
 
 /* En edición, la tarjeta completa deja de ser un enlace para poder escribir en ella */

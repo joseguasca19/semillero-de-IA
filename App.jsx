@@ -88,7 +88,7 @@ const sections = [
     href: "Plan de trabajo.html",
     text: "Organizamos nuestro trabajo en fases: exploración conceptual de la inteligencia artificial, formación técnica de los integrantes, desarrollo de proyectos aplicados y socialización de resultados, fortaleciendo así el proceso investigativo del semillero.",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85"
-  }
+  },
   {
     id: "proyectos",
     icon: "▢",
@@ -128,9 +128,10 @@ function App() {
           <a className="brand" href="#inicio">◉ <span>SIMA</span></a>
           <div className="nav-links">
             <a href="#quienes-somos">¿Quiénes somos?</a>
-            <a href="#integrantes">¿Integrantes</a>
+            <a href="#integrantes">Integrantes</a>
             <a href="#objetivos">Objetivos</a>
             <a href="#mision">Misión</a>
+            <a href="#vision">Visión</a>
             <a href="#plan-de-trabajo">Plan de trabajo</a>
             <a href="#proyectos">Proyectos</a>
             <a href="#productos">Productos</a>
@@ -209,12 +210,42 @@ function App() {
             </div>
           </div>
 
-          <form className="contact-form" onSubmit={(e) => { e.preventDefault(); alert("¡Gracias! Tu mensaje ha sido enviado."); e.target.reset(); }}>
+          <form className="contact-form" onSubmit={async (e) => {
+            e.preventDefault();
+            const form = e.currentTarget;
+            const datos = new FormData(form);
+            const cfg = window.SIMA_CONFIG || {};
+            if (!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+              alert("El formulario no está disponible en este momento.");
+              return;
+            }
+            const button = form.querySelector("button[type='submit']");
+            button.disabled = true;
+            button.textContent = "Enviando...";
+            try {
+              const sb = window.supabase.createClient(new URL(cfg.SUPABASE_URL).origin, cfg.SUPABASE_ANON_KEY);
+              const { error } = await sb.from("mensajes").insert({
+                nombre: String(datos.get("nombre") || "").trim(),
+                correo: String(datos.get("correo") || "").trim(),
+                asunto: String(datos.get("asunto") || "").trim(),
+                mensaje: String(datos.get("mensaje") || "").trim()
+              });
+              if (error) throw error;
+              alert("¡Gracias! Tu mensaje ha sido enviado.");
+              form.reset();
+            } catch (error) {
+              console.error("SIMA: no se pudo enviar el mensaje", error);
+              alert("No se pudo enviar tu mensaje. Inténtalo nuevamente.");
+            } finally {
+              button.disabled = false;
+              button.textContent = "Enviar";
+            }
+          }}>
             <h3>Escríbenos</h3>
-            <input type="text" placeholder="Nombre completo" required />
-            <input type="email" placeholder="Correo electrónico" required />
-            <input type="text" placeholder="Asunto" required />
-            <textarea placeholder="Mensaje" rows="5" required></textarea>
+            <input type="text" name="nombre" placeholder="Nombre completo" required />
+            <input type="email" name="correo" placeholder="Correo electrónico" required />
+            <input type="text" name="asunto" placeholder="Asunto" required />
+            <textarea name="mensaje" placeholder="Mensaje" rows="5" required></textarea>
             <button type="submit">Enviar</button>
           </form>
         </div>
@@ -250,4 +281,5 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<App />);
